@@ -51,7 +51,16 @@ dev = [
 path = "src/gradchain/__init__.py"
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "docs", "examples", "benchmarks", "README.md", "LICENSE", "CHANGELOG.md"]
+include = [
+    "/src",
+    "/tests",
+    "/docs",
+    "/examples",
+    "/benchmarks",
+    "/README.md",
+    "/LICENSE",
+    "/CHANGELOG.md",
+]
 
 [tool.ruff]
 line-length = 100
