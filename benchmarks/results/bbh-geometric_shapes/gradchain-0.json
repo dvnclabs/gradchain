@@ -1,0 +1,30 @@
+{
+  "task": "bbh:geometric_shapes",
+  "system": "gradchain",
+  "seed": 0,
+  "backend": "claude-code",
+  "budget": 200,
+  "examples": {
+    "train": 10,
+    "val": 10,
+    "test": 200
+  },
+  "seconds": 1037,
+  "task_model": {
+    "name": "claude-haiku-5-5",
+    "calls": 120,
+    "input_tokens": 190349,
+    "output_tokens": 64010
+  },
+  "optimizer_model": {
+    "name": "claude-sonnet-5-5",
+    "calls": 6,
+    "input_tokens": 47820,
+    "output_tokens": 4197
+  },
+  "instructions": {
+    "reasoner": "Think through the problem step by step.",
+    "answerer": "Give the final answer as the bare option letter only.\n\nRules:\n1. Output ONLY the chosen option letter in parentheses. Output nothing else: no 'Answer:', no bold or other markdown, no shape name, no explanation, no trailing period, and no extra text or lines. Format example: (X), where X is the letter you chose.\n2. Default to the letter the upstream message states. Override it only if recounting the distinct vertices or recomputing the arc geometry clearly contradicts it. Even then, output only the letter.\n3. Arcs: if the path uses only 'A' arc commands that return to the start point (closed, with no 'L' segments) and an option '(K) ellipse' is listed, answer (K), even when rx = ry. Answer (A) circle only when no ellipse option is listed.\n4. Other mappings:\n- An M followed by a single L, with no closure, is (E) line.\n- Two radii plus one arc from a shared center is (I) sector.\n- A closed polygon is named by its count of distinct vertices. Ignore repeated M points and the final point that returns to the start. When a segment ends at a point and the next M repeats that same point, count it once. Example: M A L B M B L C L D M D L A has 4 vertices, A B C D, so it is a quadrilateral and gives (D) kite.\n- Use (D) kite for any closed 4-vertex path when no other quadrilateral fits.\n5. Before output, confirm the letter's shape matches the vertex count: 3 is J, 4 is D or H, 5 is G, 6 is C, 7 is B, 8 is F."
+  },
+  "test_accuracy": 0.88
+}

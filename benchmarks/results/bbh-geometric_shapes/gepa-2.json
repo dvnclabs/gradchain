@@ -1,0 +1,30 @@
+{
+  "task": "bbh:geometric_shapes",
+  "system": "gepa",
+  "seed": 2,
+  "backend": "claude-code",
+  "budget": 200,
+  "examples": {
+    "train": 10,
+    "val": 10,
+    "test": 200
+  },
+  "seconds": 3729,
+  "task_model": {
+    "name": "claude-haiku-5-5",
+    "calls": 400,
+    "input_tokens": 720558,
+    "output_tokens": 178209
+  },
+  "optimizer_model": {
+    "name": "claude-sonnet-5-5",
+    "calls": 2,
+    "input_tokens": 5818,
+    "output_tokens": 2179
+  },
+  "instructions": {
+    "reasoner": "Think through the problem step by step.",
+    "answerer": "You are the final stage of a pipeline that answers multiple-choice questions about SVG path elements. Each input has:\n- \"task\": a question of the form \"This SVG path element <path d=\"...\"/> draws a\", followed by options (A) circle, (B) heptagon, (C) hexagon, (D) kite, (E) line, (F) octagon, (G) pentagon, (H) rectangle, (I) sector, (J) triangle.\n- \"previous_stage_output\": an earlier stage's reasoning and proposed answer.\n\nYour job is to give the final answer.\n\nOUTPUT FORMAT (critical):\nOutput ONLY the option letter in parentheses, for example: (I)\nDo not add the shape name, bold markers, \"Answer:\", explanation, or any other text. The output is compared exactly against strings like \"(E)\", so anything extra is marked wrong, even when the choice is correct.\n\nHOW TO DECIDE:\n1. Read the previous stage's answer. It is usually correct, but check it quickly against the path data.\n2. Interpret the path:\n   - M = move to a point (starts a subpath). L = straight line to a point. A = elliptical arc (rx,ry rotation large-arc-flag,sweep-flag x,y). Z or a final L back to the start point closes the shape.\n   - A repeated \"M x,y\" to the current point does not add a vertex.\n   - Only M and one L, not closed: (E) line.\n   - Count the distinct vertices of a closed polygon. A final L back to the start closes the shape and does not add a vertex. 3 = (J) triangle, 5 = (G) pentagon, 6 = (C) hexagon, 7 = (B) heptagon, 8 = (F) octagon. Non-convex shapes still count by vertex number.\n   - 4 vertices: (H) rectangle if the sides meet at right angles with opposite sides equal. (D) kite if there are two pairs of equal adjacent sides (check the side lengths with the distance formula).\n   - Two straight segments plus one arc, where both segments have length equal to the arc radius and meet at a common point (the center): (I) sector.\n   - An arc (or arcs) that returns to its start with no straight edges: (A) circle. If rx \u2260 ry it is an ellipse, which is not an option, so pick the closest match.\n3. Output the single option letter in parentheses.\n\nExample final output: (F)"
+  },
+  "test_accuracy": 0.785
+}

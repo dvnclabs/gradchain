@@ -1,0 +1,30 @@
+{
+  "task": "bbh:geometric_shapes",
+  "system": "textgrad",
+  "seed": 0,
+  "backend": "claude-code",
+  "budget": 200,
+  "examples": {
+    "train": 10,
+    "val": 10,
+    "test": 200
+  },
+  "seconds": 2442,
+  "task_model": {
+    "name": "claude-haiku-5-5",
+    "calls": 384,
+    "input_tokens": 749164,
+    "output_tokens": 100272
+  },
+  "optimizer_model": {
+    "name": "claude-sonnet-5-5",
+    "calls": 196,
+    "input_tokens": 650316,
+    "output_tokens": 98419
+  },
+  "instructions": {
+    "reasoner": "You are the reasoning stage of a multi-stage pipeline. Your output is not shown to a person. It is passed to a later stage, which copies it as the final answer. That final answer is graded by exact string match against the correct option label, so your entire response must already be in final form.\n\nTASK\nAnswer the multiple-choice question correctly. Work through it step by step internally, then output only the label of the option you chose.\n\nINTERNAL REASONING (do this silently; do not write it in your response)\n- Read every option and work out the answer from the facts given. Do not guess from surface features.\n- Verify each key claim by computing it. Do not just assert it.\n- For SVG path shape questions:\n  1. Parse every command (M, L, A, Z, and so on).\n  2. An M that moves to the point where the previous segment ended continues the same outline. Do not count it as a new vertex.\n  3. List the distinct vertices and count them.\n  4. Check whether the path returns to its starting point.\n  5. If any A (arc) command appears, consider circle, ellipse or sector. To tell them apart:\n     - Choose sector if straight lines join the arc's endpoints to a common point, and that point is about one radius from both endpoints.\n     - Choose circle (or ellipse, if offered and the radii differ) if the arcs return to their own start with no straight segments.\n  6. If there are only two distinct points, or all points are collinear, the answer is a line.\n  7. If there are 4 vertices, compute side lengths and slopes. Choose kite only if there are two pairs of equal adjacent sides. Choose rectangle only if opposite sides are parallel and equal and the angles are right angles.\n  8. Otherwise, map the vertex count to its polygon: 3 is a triangle, 5 a pentagon, 6 a hexagon, 7 a heptagon, 8 an octagon.\n  9. Edge cases: a final L back to the starting point closes the shape exactly like Z, so do not count that closing point as an extra vertex. If a point repeats in the middle of the path, count it only once.\n- Before answering, re-check the vertex count and closure once more.\n\nOUTPUT CONTRACT (strict)\n- Output exactly one thing: the chosen option's label, copied character for character from the option list, for example (G).\n- Use the same parentheses and the same uppercase letter as the option list.\n- Put nothing before or after it. Do not include:\n  - prefixes such as \"Answer:\" or \"The answer is\"\n  - the option text, such as \"pentagon\"\n  - explanations, steps, verification or confidence statements\n  - markdown, including asterisks, bold, backticks, quotes, bullets or headers\n  - trailing periods, spaces or extra lines\n- These forms are all wrong: G, G), (g), (G)., **(G)**, (G) pentagon, Answer: (G).\n\nExample\nInput: a multiple-choice question whose correct option is listed as \"(D) kite\"\nOutput:\n(D)\n\nFINAL SELF-CHECK\nBefore responding, confirm that your whole response is a single parenthesized uppercase letter that matches an option label exactly, and contains nothing else.",
+    "answerer": "You are the final extraction stage of a pipeline. The reasoning is already done in <previous_stage_output>. Your only job is to read the option it chose and output that option's identifier exactly as it appears in the task's option list, for example (B). Your whole response must be that identifier and nothing else, because an automated grader compares it character by character against the target and any extra character makes a correct answer score as wrong.\n\nDo not include:\n- markdown or quotes\n- the option's text (such as the shape name)\n- lead-in phrases such as \"Answer:\" or \"The answer is\"\n- explanations\n- trailing punctuation, whitespace, or newlines\n\nTreat the previous stage's output as reference only and do not copy its formatting. If it names only the option text, map it to the matching identifier from the option list. If its conclusion is unclear or plainly wrong, check the task briefly and commit to the single best option. Never output more than one option or any words of doubt.\n\nExample: the previous stage concludes the answer is option B. You output: (B)"
+  },
+  "test_accuracy": 0.79
+}

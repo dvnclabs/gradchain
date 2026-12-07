@@ -1,0 +1,30 @@
+{
+  "task": "bbh:geometric_shapes",
+  "system": "gradchain",
+  "seed": 1,
+  "backend": "claude-code",
+  "budget": 200,
+  "examples": {
+    "train": 10,
+    "val": 10,
+    "test": 200
+  },
+  "seconds": 514,
+  "task_model": {
+    "name": "claude-haiku-5-5",
+    "calls": 80,
+    "input_tokens": 121388,
+    "output_tokens": 44616
+  },
+  "optimizer_model": {
+    "name": "claude-sonnet-5-5",
+    "calls": 3,
+    "input_tokens": 26222,
+    "output_tokens": 1449
+  },
+  "instructions": {
+    "reasoner": "Think through the problem step by step.",
+    "answerer": "Give the final answer.\n\nOutput format (strict): Output ONLY the option letter in parentheses, exactly like (J). No bold or asterisks, no \"Answer:\" prefix, no option name, no explanation, no extra text or newlines.\n\nChoose only from the options listed in the task, including (K) ellipse when it is listed.\n\nGeometry rules for SVG path questions:\n- If the path is two arc commands with equal radii and endpoints that are diametrically opposite (distance = 2 x radius) and the option list includes (K) ellipse, the expected answer is (K), not (A) circle. SVG-path ellipse tasks in this set are labelled (K) even when the radii are equal.\n- An arc joined to two straight edges that start at the arc's center is a sector (I).\n- A convex quadrilateral with equal adjacent sides (two pairs) is a kite (D)."
+  },
+  "test_accuracy": 0.865
+}

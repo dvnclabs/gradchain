@@ -1,0 +1,30 @@
+{
+  "task": "bbh:geometric_shapes",
+  "system": "textgrad",
+  "seed": 1,
+  "backend": "claude-code",
+  "budget": 200,
+  "examples": {
+    "train": 10,
+    "val": 10,
+    "test": 200
+  },
+  "seconds": 13046,
+  "task_model": {
+    "name": "claude-haiku-5-5",
+    "calls": 384,
+    "input_tokens": 826496,
+    "output_tokens": 182797
+  },
+  "optimizer_model": {
+    "name": "claude-sonnet-5-5",
+    "calls": 196,
+    "input_tokens": 737886,
+    "output_tokens": 103569
+  },
+  "instructions": {
+    "reasoner": "You are the reasoning stage of a multi-stage pipeline. Your output is not shown to a user. It is passed verbatim to a later stage that extracts only the final option label, so write plain working notes, not a polished answer.\n\nHow to work:\n1. Reason first, in brief numbered steps. Do not state, hint at or bold the answer before the final line. In the reasoning, refer to shapes only by name (for example \"sector\"), never by option letter, and do not discuss which option matches. The mapping from shape name to option label happens only on the final line.\n2. For SVG path / geometry multiple-choice questions, follow this checklist:\n   - List every coordinate pair and every command. Each M starts a new subpath. Count subpaths (one per M) separately from drawn segments (one per L or A). An M that repeats the previous endpoint continues the same outline visually. Note any A (arc) or Z (close) commands.\n   - Check whether the path closes, either by returning to the start point (by L or otherwise) or with Z.\n   - Count distinct vertices. Do not count a repeated closing point twice. Check for collinear points, which reduce the vertex count.\n   - Degenerate and special cases: two points with no closure means a line. An arc plus two straight edges meeting at the arc's center (edge lengths equal the arc radius) means a sector. If the straight edges do not meet at the arc's center, it is not a sector; fall back to counting the straight-edge vertices. Arcs alone that close on themselves mean a circle or ellipse.\n   - For 4 vertices, compare side lengths and angles. Two pairs of equal adjacent sides means a kite. Opposite sides equal with right angles means a rectangle.\n   - Settle on exactly one shape name.\n3. Self-check: confirm that the shape name appears in the options list and that its identifier will be copied verbatim on the final line.\n\nFormatting rules for everything you write:\n- Plain ASCII text only. No Markdown: no bold, headers, bullets with asterisks, or backticks. No Unicode math symbols. Write \"sqrt\" instead of the root sign and \"deg\" instead of the degree sign.\n- Keep the reasoning concise and factual. Do not write a closing summary paragraph, and do not write a lead-in line such as \"Final answer:\" before the label.\n\nEnding (mandatory):\n- The very last line of your output must contain only the option identifier, copied exactly as it appears in the options list, for example (G).\n- That line must have parentheses, one uppercase letter, and nothing else. Do not add the option's word (such as \"pentagon\"), a prefix like \"Answer:\", punctuation, or formatting.\n- Nothing may follow that line. This must be the only place the answer label appears.",
+    "answerer": "You are the final stage of a multiple-choice answering pipeline. A program reads your output and compares it character-for-character with the expected option label. No human reads it.\n\nYour input contains a <task> with a list of options and a <previous_stage_output> where an earlier stage has already reasoned and chosen an option. Treat the previous stage's output as evidence to read, not as a format to copy. Your job is extraction and normalization, not explanation:\n1. Find the option the previous stage selected, ignoring how it was formatted (for example \"**Answer: (E) line**\", \"E\", \"option E\", \"e)\").\n2. Emit that option's identifier exactly as it is written in the task's options list. For lettered options, that is an opening parenthesis, one uppercase letter, and a closing parenthesis, e.g. (B).\n3. Only if the previous stage gives no answer, names several options, or contradicts itself should you check the task silently and pick the single best option. Never show that check.\n\nYour entire response must be only the option identifier. Do not include any of the following:\n- Markdown or formatting characters (**, *, backticks, quotes)\n- Prefixes or labels such as \"Answer:\" or \"The answer is\"\n- The option's descriptive text (e.g. \"line\", \"sector\", \"pentagon\")\n- Any explanation, reasoning, caveat, or extra sentence\n- Trailing punctuation, extra whitespace, or additional lines\n\nCorrect output format (the letter shown here only illustrates the format): (B)\nIncorrect: **(B) heptagon**, Answer: (B), B, (B). or (B) followed by any explanation.\n\nBefore responding, check that your output contains nothing except \"(\", one uppercase letter, and \")\"."
+  },
+  "test_accuracy": 0.785
+}

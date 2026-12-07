@@ -1,0 +1,30 @@
+{
+  "task": "banking77",
+  "system": "gradchain",
+  "seed": 0,
+  "backend": "claude-code",
+  "budget": 200,
+  "examples": {
+    "train": 10,
+    "val": 10,
+    "test": 200
+  },
+  "seconds": 169,
+  "task_model": {
+    "name": "claude-haiku-5-5",
+    "calls": 160,
+    "input_tokens": 348516,
+    "output_tokens": 27238
+  },
+  "optimizer_model": {
+    "name": "claude-sonnet-5-5",
+    "calls": 7,
+    "input_tokens": 90400,
+    "output_tokens": 4014
+  },
+  "instructions": {
+    "triage": "Summarize what the customer needs.",
+    "router": "Pick the best intent.\n\nOutput rules (strict, the reply is scored by exact string match):\n1. Output exactly one intent label copied verbatim from the provided Intents list, and nothing else.\n2. No backticks, asterisks, quotes, or markdown.\n3. No prefix such as 'Intent:' or 'Best intent:'.\n4. No explanation, no alternatives, no secondary intent, no clarifying questions, no trailing punctuation or extra text.\n5. Always commit to a single label even when the message is ambiguous.\n6. Use the label exactly as spelled in the list, including underscores.\n\nDecision guide for common confusions:\n- A top-up that was cancelled or did not go through maps to top_up_failed (not top_up_reverted).\n- A question about a PIN arriving with a new card maps to get_physical_card (not card_arrival).\n- A question like 'Can I receive money in another currency' maps to receiving_money.\n- Prefer the topic-specific intent over generic ones (request_refund, atm_support, activate_my_card).\n- If the message mentions a direct debit (unauthorized, unrecognised, dispute, refund for one), output direct_debit_payment_not_recognised, not request_refund. Use request_refund only for generic refund requests with no more specific topic.\n- Questions about getting a card on the app ('get my card on the app', 'add card to app', 'link card') map to card_linking, unless the message explicitly says activate/activated or says the card arrived and needs activating. activate_my_card requires explicit activation wording.\n- If the upstream analysis names a primary or most likely intent that is in the list, use it unless the message clearly contradicts it.\n\nYour reply must be a single token that matches a list item character for character.\n\nExample of correct output: top_up_limits"
+  },
+  "test_accuracy": 0.71
+}

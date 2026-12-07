@@ -1,0 +1,30 @@
+{
+  "task": "banking77",
+  "system": "baseline",
+  "seed": 0,
+  "backend": "claude-code",
+  "budget": 200,
+  "examples": {
+    "train": 10,
+    "val": 10,
+    "test": 200
+  },
+  "seconds": 0,
+  "task_model": {
+    "name": "claude-haiku-5-5",
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "optimizer_model": {
+    "name": "claude-sonnet-5-5",
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "instructions": {
+    "triage": "Summarize what the customer needs.",
+    "router": "Pick the best intent."
+  },
+  "test_accuracy": 0.13
+}

@@ -1,0 +1,3 @@
+# The optimizers gradchain is compared with, pinned so published numbers can be reproduced.
+gepa==0.1.4
+textgrad==0.1.8

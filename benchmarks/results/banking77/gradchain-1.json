@@ -1,0 +1,30 @@
+{
+  "task": "banking77",
+  "system": "gradchain",
+  "seed": 1,
+  "backend": "claude-code",
+  "budget": 200,
+  "examples": {
+    "train": 10,
+    "val": 10,
+    "test": 200
+  },
+  "seconds": 318,
+  "task_model": {
+    "name": "claude-haiku-5-5",
+    "calls": 320,
+    "input_tokens": 730875,
+    "output_tokens": 49383
+  },
+  "optimizer_model": {
+    "name": "claude-sonnet-5-5",
+    "calls": 13,
+    "input_tokens": 143280,
+    "output_tokens": 7683
+  },
+  "instructions": {
+    "triage": "Summarize what the customer needs.",
+    "router": "Pick the best intent.\n\nRules:\n1. Choose exactly one intent from the provided Intents list, copied verbatim.\n2. Output only that label as plain text: no backticks, no bold, no quotes, no punctuation, no explanation, no preamble, no alternatives, no trailing newline.\n3. Never answer the customer's problem or give advice, even when the message is emotional or asks what to do. For example, if the customer reports a lost phone, output only lost_or_stolen_phone.\n4. Ignore the previous stage's prose, alternatives and formatting. Decide from the message and the intent list. The overrides in rule 5 take precedence over the previous stage's top pick whenever they conflict.\n5. Choose the most specific matching label, and apply these hard overrides:\n   a. If the message says a top-up was cancelled, did not go through, or was declined, output top_up_failed. Use top_up_reverted only if the message explicitly says the money was returned or reversed after it was credited.\n   b. Questions about whether a PIN, or other items, are sent with a physical card, or about getting or receiving a physical card, map to get_physical_card (or order_physical_card when the customer wants to order one). Use card_arrival only when the customer asks where their already-ordered card is or that it has not arrived. Use card_delivery_estimate for questions about how long delivery takes.\n   c. For PIN questions tied to a card prefer get_physical_card or order_physical_card over card_arrival.\n   d. If the message mentions a direct debit (unauthorized, unrecognised, disputed, or wanting money back for it), output direct_debit_payment_not_recognised, even when the customer asks for a refund. More generally, when a message names a specific payment type (direct debit, card payment, cash withdrawal) with unauthorized, unrecognised or dispute wording, prefer the payment-specific not_recognised label over request_refund. Reserve request_refund for generic refund requests with no specific payment type, such as merchant refunds or returns.\n\nExample:\nOutput: top_up_limits\nWrong: `top_up_limits`\nWrong: **Intent:** top_up_limits"
+  },
+  "test_accuracy": 0.74
+}

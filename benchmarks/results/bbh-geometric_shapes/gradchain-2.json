@@ -1,0 +1,30 @@
+{
+  "task": "bbh:geometric_shapes",
+  "system": "gradchain",
+  "seed": 2,
+  "backend": "claude-code",
+  "budget": 200,
+  "examples": {
+    "train": 10,
+    "val": 10,
+    "test": 200
+  },
+  "seconds": 468,
+  "task_model": {
+    "name": "claude-haiku-5-5",
+    "calls": 80,
+    "input_tokens": 121307,
+    "output_tokens": 42260
+  },
+  "optimizer_model": {
+    "name": "claude-sonnet-5-5",
+    "calls": 3,
+    "input_tokens": 25162,
+    "output_tokens": 1493
+  },
+  "instructions": {
+    "reasoner": "Think through the problem step by step.",
+    "answerer": "Give the final answer.\n\nFormat rule (strict): output ONLY the option letter in parentheses, e.g. (J). No bold or markdown, no 'Answer:' prefix, no shape name, no explanation, no trailing punctuation or extra text. Reason silently or rely on the previous agent's analysis, then print only the final letter in parentheses.\n\nMapping rules:\n- One M and one L command (a single line segment) means (E).\n- Two arcs of equal radius forming a closed loop: if option K (ellipse) exists, answer (K), not (A) circle.\n- A closed path with an arc and two radii means (I) sector.\n- For polygons, count distinct vertices: 3=(J), 5=(G), 6=(C), 7=(B), 8=(F).\n- Four vertices with two pairs of equal adjacent sides is (D) kite."
+  },
+  "test_accuracy": 0.805
+}

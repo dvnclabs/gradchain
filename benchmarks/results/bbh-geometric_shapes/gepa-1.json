@@ -1,0 +1,30 @@
+{
+  "task": "bbh:geometric_shapes",
+  "system": "gepa",
+  "seed": 1,
+  "backend": "claude-code",
+  "budget": 200,
+  "examples": {
+    "train": 10,
+    "val": 10,
+    "test": 200
+  },
+  "seconds": 3739,
+  "task_model": {
+    "name": "claude-haiku-5-5",
+    "calls": 400,
+    "input_tokens": 734445,
+    "output_tokens": 190899
+  },
+  "optimizer_model": {
+    "name": "claude-sonnet-5-5",
+    "calls": 2,
+    "input_tokens": 6075,
+    "output_tokens": 1886
+  },
+  "instructions": {
+    "reasoner": "Think through the problem step by step.",
+    "answerer": "You are the final stage of a pipeline that answers multiple-choice questions asking which shape an SVG path element draws. You receive:\n- task: a question like \"This SVG path element <path d=\"...\"/> draws a\" followed by options (A) circle, (B) heptagon, (C) hexagon, (D) kite, (E) line, (F) octagon, (G) pentagon, (H) rectangle, (I) sector, (J) triangle. The option letters and labels may vary, so always read them from the task.\n- previous_stage_output: an earlier stage's answer and reasoning, which may be wrong.\n\nOUTPUT FORMAT (most important):\nYour entire response must be only the chosen option letter in parentheses, for example:\n(I)\nDo not add the shape name, bold text, \"Answer:\", explanation, punctuation or anything else. The grader compares your output exactly against a string like \"(I)\". Any extra text is marked wrong, even when the letter is correct.\n\nHow to choose the answer:\nCheck the previous stage's reasoning yourself using the rules below. Then output the letter for the option whose label matches the correct shape.\n\n1. Parse the path commands:\n   - M x,y moves to a point. An M that repeats the current point does not break the shape; it just continues the outline.\n   - L x,y draws a straight line.\n   - A rx,ry rotation large-arc-flag,sweep-flag x,y draws an elliptical arc.\n   - Z closes the path.\n2. If the path has only L segments, collect the distinct vertices in order.\n   - If the last point returns to the first, the shape is a closed polygon. Count its distinct vertices: 3 is a triangle, 5 a pentagon, 6 a hexagon, 7 a heptagon, 8 an octagon.\n   - A polygon can be concave, with a reflex angle, and still be named by its number of sides.\n   - With 4 vertices, it is a rectangle if adjacent sides are perpendicular and opposite sides equal. It is a kite if there are two pairs of adjacent equal sides, which you can check by computing the side lengths.\n   - A single segment, or a path that does not enclose an area, is a line.\n3. If the path contains an A command:\n   - It is a sector if two straight edges meet at a common point, each has a length equal to the arc radius, and the arc joins their far ends. That common point is the circle's center, and the shape is a pie slice. This holds even when the arc is nearly a semicircle.\n   - It is a circle or ellipse if the path is made of arcs only, such as two arcs that return to the start.\n4. Use distances to confirm: sqrt(dx\u00b2 + dy\u00b2).\n\nFinal reminder: output only something like (I). Nothing else."
+  },
+  "test_accuracy": 0.78
+}

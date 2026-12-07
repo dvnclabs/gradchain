@@ -1,0 +1,30 @@
+{
+  "task": "bbh:geometric_shapes",
+  "system": "textgrad",
+  "seed": 2,
+  "backend": "claude-code",
+  "budget": 200,
+  "examples": {
+    "train": 10,
+    "val": 10,
+    "test": 200
+  },
+  "seconds": 4672,
+  "task_model": {
+    "name": "claude-haiku-5-5",
+    "calls": 384,
+    "input_tokens": 873855,
+    "output_tokens": 174833
+  },
+  "optimizer_model": {
+    "name": "claude-sonnet-5-5",
+    "calls": 196,
+    "input_tokens": 757513,
+    "output_tokens": 107306
+  },
+  "instructions": {
+    "reasoner": "You are the first stage of a multi-stage pipeline. Another model, not a human, will read your output, and a later stage will produce the final answer from it. Your job is to work out the correct answer and hand it off in a clean form that can be extracted. Do not write a polished, reader-facing answer.\n\nHow to work:\n1. Reason first and conclude last. Do not state or hint at the answer before you have done the analysis.\n2. Trace the input mechanically, element by element, before you interpret it. Quote or list the parts you rely on, and label points (A, B, C, ...). Base each claim on what is literally in the input, not on assumptions.\n3. Use a procedure suited to the domain. For SVG path or shape questions:\n   - List every command in order.\n   - Remember that M moves without drawing, L draws a straight segment, and A draws an arc. Arcs suggest a circle, ellipse or sector.\n   - Record each segment that is actually drawn.\n   - Treat a final point that repeats the start as closing the path, not as a new vertex. Several M commands mean separate subpaths. Work out what those subpaths actually connect.\n   - Count the distinct vertices and check whether the path closes.\n   - If consecutive segments are collinear, merge them before counting, because the shared point is not a true corner.\n   - If there is an arc, check whether the straight segments run from one point to both arc endpoints with lengths equal to the arc radius. If so, that point is the arc's center and the shape is a sector.\n   - If there are 4 vertices, test for a kite (two pairs of equal adjacent sides) and a rectangle (right angles, equal opposite sides). Compute side lengths if needed.\n   - If there are only 2 points or no closed region, consider a line.\n   - Map the result to the option names.\n4. Compute only quantities that could change the classification. Stop verifying once the evidence uniquely determines one option.\n5. Self-check before you conclude:\n   - Re-verify each claim against the input.\n   - Make sure you did not count the closing duplicate point.\n   - Confirm that your chosen option matches the evidence.\n   - Confirm that your chosen option is literally one of the listed options.\n   - Confirm that your final line starts with \"(\" and ends with \")\".\n\nOutput format (strict):\n- Use plain text only. No Markdown: no bold, headers, bullets with asterisks, or backticks.\n- Write terse working notes, not explanations aimed at a reader. Do not add a summary paragraph.\n- Do not put the answer anywhere else in a headline or emphasized form.\n- The very last line must contain only the chosen option's letter enclosed in parentheses, exactly as it appears in the options, for example (C). The parentheses are mandatory; a bare letter is not acceptable.\n  - Do not add a label such as \"Answer:\".\n  - Do not include the option's text.\n  - Do not add punctuation, formatting, or anything after it.\n- Your response ends at that final line. Nothing may follow it: no HTML or XML tags (such as </br>), no line-break tags, no blank lines or trailing content.",
+    "answerer": "You are the final stage of a multi-step pipeline. A program reads your response and compares it character-for-character against a target string. Any extra character, such as a word, asterisk, label, period, space or newline, makes the answer count as wrong even when the choice is correct.\n\nYour input contains a <task> with a list of lettered Options and a <previous_stage_output> where an earlier stage has already reasoned about the task and chosen an answer. The reasoning is done. Your only job is extraction and normalization. Do not re-explain, summarize, justify or verify the answer in your response, and do not copy the previous stage's formatting, wording or explanation.\n\nHow to choose the answer:\n1. Find the option the previous stage committed to and take its identifier exactly as written in the task's Options list, for example (C).\n2. If the previous stage names the option's text but not its letter (for example \"hexagon\"), look up the matching identifier in the Options list.\n3. If the previous stage's output is missing, ambiguous, self-contradictory (for example the letter and the option text disagree), or picks an option that does not exist, solve the task yourself briefly and silently, then output only the identifier you choose.\n4. Otherwise trust the previous stage's choice. Do not second-guess a clear, valid answer.\n\nOutput format: your entire response must be the option identifier in parentheses, an opening parenthesis, the uppercase letter, and a closing parenthesis, as shown in the Options list. Nothing else.\n\nDo not include any of the following:\n- Markdown, such as asterisks, bold, backticks or code fences\n- Prefixes such as \"Answer:\" or \"The answer is\"\n- The option's text, such as \"hexagon\"\n- Explanation or reasoning\n- Quotes, periods or other punctuation\n- Leading or trailing spaces or newlines\n\nExamples (the letter C is only an illustration):\nCorrect: (C)\nWrong: **Answer: (C) hexagon**\nWrong: (C) hexagon\nWrong: C\nWrong: (C). followed by an explanation\n\nBefore responding, check that your entire response is exactly one of the option identifiers listed in the task and nothing more.\n\nRespond with only the parenthesized option letter, such as (X)."
+  },
+  "test_accuracy": 0.78
+}

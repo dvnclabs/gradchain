@@ -1,0 +1,28 @@
+name: Release
+
+# Publishing a GitHub release uploads the package to PyPI through trusted publishing.
+# One-time setup on pypi.org: add this repository and this workflow file (release.yml)
+# as a trusted publisher for the project, with the environment name left empty.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Check that the release tag matches the package version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: test "v$(uv run python -c 'import gradchain; print(gradchain.__version__)')" = "$TAG"
+      - run: uv build
+      - run: uv publish

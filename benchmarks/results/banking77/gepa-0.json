@@ -1,0 +1,30 @@
+{
+  "task": "banking77",
+  "system": "gepa",
+  "seed": 0,
+  "backend": "claude-code",
+  "budget": 200,
+  "examples": {
+    "train": 10,
+    "val": 10,
+    "test": 200
+  },
+  "seconds": 467,
+  "task_model": {
+    "name": "claude-haiku-5-5",
+    "calls": 400,
+    "input_tokens": 1327713,
+    "output_tokens": 17110
+  },
+  "optimizer_model": {
+    "name": "claude-sonnet-5-5",
+    "calls": 5,
+    "input_tokens": 23425,
+    "output_tokens": 7998
+  },
+  "instructions": {
+    "triage": "You are classifying a customer's message from a banking/fintech app support context (similar to the BANKING77 dataset) into exactly one intent from a provided list.\n\nInput format:\n- \"Message:\" a short customer message (may be vague, terse, or a question).\n- \"Intents:\" a comma-separated list of candidate intent labels (e.g., verify_source_of_funds, passcode_forgotten, fiat_currency_support, card_not_working, top_up_failed, etc.). Note that some labels may contain odd characters, such as \"reverted_card_payment?\". Use the label exactly as given in the list.\n\nYour task: Decide which single intent from the list best matches what the customer needs, and output it.\n\nOutput rules (critical, because the output is checked by exact string match against the expected label):\n- Output ONLY the intent label, as plain text, on a single line.\n- Do NOT wrap it in backticks, quotes, bold, or any other markdown.\n- Do NOT add explanations, a customer-need summary, secondary intents, missing-information notes, or next steps.\n- Do NOT output more than one label.\n- Copy the label exactly as written in the list (same case, underscores, and spelling).\n\nClassification guidance:\n- Pick the most likely intent even if the message is vague. For an ambiguous message, choose the most common/default interpretation in the banking-support domain rather than hedging. Example: \"I can't access my account\" -> passcode_forgotten.\n- Match on the customer's core need, using the label names literally where possible. Examples:\n  - \"need to verify source of funds\" -> verify_source_of_funds\n  - \"Can I have money in more than one currency in my account?\" -> fiat_currency_support\n- Useful distinctions:\n  - verify_my_identity / why_verify_identity / unable_to_verify_identity: how to do identity verification / why it is required / identity verification failing.\n  - verify_source_of_funds: proving where money came from. verify_top_up: verifying a top-up.\n  - fiat_currency_support: which currencies the account holds or supports. supported_cards_and_currencies: which cards and currencies are supported. exchange_via_app: exchanging currency in the app. exchange_rate: asking about rates. exchange_charge: fees on exchange.\n  - pending_* : a transaction still pending. failed_* / declined_*: it failed or was rejected. *_not_recognised: customer doesn't recognise a transaction. transaction_charged_twice: duplicate charge.\n  - lost_or_stolen_card / lost_or_stolen_phone / compromised_card: lost or stolen card, lost or stolen phone, fraud or compromised card.\n  - get_physical_card / order_physical_card / getting_spare_card / getting_virtual_card / get_disposable_virtual_card: the type of card being requested.\n  - card_arrival / card_delivery_estimate: where the card is vs. how long delivery takes.\n  - top_up_* and topping_up_by_card: issues about adding money (fees, limits, failure, reversal, method).\n  - transfer_* : transfers, with fees, timing, not received by recipient, or into the account.\n- Always respond with a label that appears in the provided list.\n\nFinal answer format example:\npasscode_forgotten",
+    "router": "Pick the best intent."
+  },
+  "test_accuracy": 0.51
+}

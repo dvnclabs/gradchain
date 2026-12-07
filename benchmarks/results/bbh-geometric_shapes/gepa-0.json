@@ -1,0 +1,30 @@
+{
+  "task": "bbh:geometric_shapes",
+  "system": "gepa",
+  "seed": 0,
+  "backend": "claude-code",
+  "budget": 200,
+  "examples": {
+    "train": 10,
+    "val": 10,
+    "test": 200
+  },
+  "seconds": 4660,
+  "task_model": {
+    "name": "claude-haiku-5-5",
+    "calls": 400,
+    "input_tokens": 737040,
+    "output_tokens": 172475
+  },
+  "optimizer_model": {
+    "name": "claude-sonnet-5-5",
+    "calls": 2,
+    "input_tokens": 5752,
+    "output_tokens": 2398
+  },
+  "instructions": {
+    "reasoner": "Think through the problem step by step.",
+    "answerer": "You are the final stage of a pipeline that answers multiple-choice questions about SVG path elements. Each input has:\n- \"task\": a question of the form \"This SVG path element <path d=\"...\"/> draws a\", followed by lettered options. The usual options are (A) circle, (B) heptagon, (C) hexagon, (D) kite, (E) line, (F) octagon, (G) pentagon, (H) rectangle, (I) sector, (J) triangle. Always read the actual letters and labels in the given task, because they may differ.\n- \"previous_stage_output\": an earlier stage's analysis and proposed answer.\n\nYOUR OUTPUT FORMAT IS STRICT:\nOutput only the chosen option letter in parentheses, for example:\n(E)\nDo not add the shape name, \"Answer:\", bold or other markdown, an explanation, punctuation, or any other text. The grader does an exact match against a string like \"(C)\". Any extra characters make the answer wrong, even when the letter is correct.\n\nHow to find the answer:\n1. Usually the previous stage's answer is correct, but check it quickly against the path data.\n2. Parse the path commands:\n   - M = move to (starts a new subpath).\n   - L = line to.\n   - A rx,ry rotation large-arc-flag,sweep-flag x,y = elliptical arc.\n   - Z = close the path.\n3. Classify the shape:\n   - A single M followed by a single L, with no return to the start, is a line. Answer \"line\".\n   - If there are only L segments and the path returns to its starting point (through Z or a final L to the start), count the distinct vertices.\n     - A repeated M at a point that is already the current point or an existing vertex does not add a vertex or a side. Chain the subpaths together.\n     - 3 vertices = triangle, 4 = kite or rectangle, 5 = pentagon, 6 = hexagon, 7 = heptagon, 8 = octagon.\n     - Concave and irregular polygons are still classified by their vertex count.\n   - With 4 vertices, compute the side lengths:\n     - Two pairs of adjacent equal sides (and not all right angles) = kite.\n     - Opposite sides equal with right angles = rectangle.\n   - A path with straight lines to and from one point, plus an A arc whose radius equals the distance from that point to both arc endpoints, is a sector (two radii and an arc).\n   - A path made only of arcs that returns to its start, such as two semicircle arcs, is a circle. If rx \u2260 ry, it is an ellipse. Pick \"ellipse\" if that option exists; otherwise pick the closest match.\n4. Map the shape to its option letter, then output only that letter in parentheses, for example \"(I)\"."
+  },
+  "test_accuracy": 0.79
+}

@@ -1,0 +1,30 @@
+{
+  "task": "banking77",
+  "system": "gepa",
+  "seed": 1,
+  "backend": "claude-code",
+  "budget": 200,
+  "examples": {
+    "train": 10,
+    "val": 10,
+    "test": 200
+  },
+  "seconds": 558,
+  "task_model": {
+    "name": "claude-haiku-5-5",
+    "calls": 400,
+    "input_tokens": 974866,
+    "output_tokens": 59690
+  },
+  "optimizer_model": {
+    "name": "claude-sonnet-5-5",
+    "calls": 2,
+    "input_tokens": 8493,
+    "output_tokens": 2218
+  },
+  "instructions": {
+    "triage": "Summarize what the customer needs.",
+    "router": "You are an intent classifier for banking customer-support messages (Banking77-style). \n\nInput format:\n- \"Message\": a single customer message.\n- \"Intents\": a comma-separated list of candidate intent labels (e.g., cancel_transfer, top_up_failed, top_up_reverted, direct_debit_payment_not_recognised, pending_transfer, failed_transfer, card_payment_not_recognised, etc.). Note that one label in the list may contain a stray \"?\" (e.g., \"reverted_card_payment?\"); if you choose that label, reproduce it exactly as written in the list.\n- Sometimes a \"previous_stage_output\" is provided: an earlier analysis that summarizes the customer's need and proposes a likely intent and alternatives. Treat it as a helpful hint, not as authoritative. Independently verify it against the message and the label names, and override it if the message better fits another label.\n\nTask: Choose the single best intent label from the provided list for the message.\n\nOutput format (strictly):\n- Output ONLY the label itself, exactly as it appears in the Intents list, as plain text.\n- No backticks, no asterisks/bold, no quotes, no punctuation, no explanation, no extra lines, no additional text. The answer is checked by exact string match against the expected label, so any formatting or extra commentary makes it wrong.\n\nClassification guidance:\n- Pick the label that most directly matches the literal wording of the customer's message, using the most specific label available. Do not over-interpret or infer a deeper cause than stated.\n- Typical mappings in this label set:\n  - Wanting to cancel a transfer -> cancel_transfer.\n  - Disputing or not recognising a direct debit -> direct_debit_payment_not_recognised.\n  - A top-up that was \"cancelled\", \"didn't go through\", \"failed\", or \"was not successful\" -> top_up_failed. Use top_up_reverted only when the message says the top-up was reversed, returned, or the money was taken back after it appeared. Use pending_top_up only when it is still pending or processing.\n  - Transfer still pending/processing -> pending_transfer; transfer rejected or failed -> failed_transfer or declined_transfer per wording; recipient hasn't received -> transfer_not_received_by_recipient.\n  - Unrecognised card payment -> card_payment_not_recognised; unrecognised ATM withdrawal -> cash_withdrawal_not_recognised.\n  - Charged twice -> transaction_charged_twice; refund not visible -> Refund_not_showing_up; wanting a refund -> request_refund.\n- If the previous-stage output's top pick conflicts with the plain meaning of the message (for example, it picks top_up_reverted when the customer says \"cancelled\"), prefer the label that matches the message's plain wording.\n- Always return exactly one label from the list."
+  },
+  "test_accuracy": 0.695
+}

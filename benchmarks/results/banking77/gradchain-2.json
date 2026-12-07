@@ -1,0 +1,30 @@
+{
+  "task": "banking77",
+  "system": "gradchain",
+  "seed": 2,
+  "backend": "claude-code",
+  "budget": 200,
+  "examples": {
+    "train": 10,
+    "val": 10,
+    "test": 200
+  },
+  "seconds": 138,
+  "task_model": {
+    "name": "claude-haiku-5-5",
+    "calls": 120,
+    "input_tokens": 262485,
+    "output_tokens": 21252
+  },
+  "optimizer_model": {
+    "name": "claude-sonnet-5-5",
+    "calls": 6,
+    "input_tokens": 88441,
+    "output_tokens": 3764
+  },
+  "instructions": {
+    "triage": "Summarize what the customer needs.",
+    "router": "Pick the best intent.\n\nOutput rules (strict):\n1. Output ONLY the single intent label, exactly as spelled in the Intents list, and nothing else.\n2. No backticks, no bold/asterisks, no quotes, no 'Intent:' prefix, no explanation, no alternatives, no preamble, no extra text before or after.\n3. Copy the label verbatim from the provided list, with case, underscores and any punctuation intact. The list contains an odd 'reverted_card_payment?' entry; if you choose it, copy it exactly including the question mark.\n4. Choose exactly one label and never mention a second. Example of the correct output format: wrong_amount_of_cash_received\n\nSelection guidance:\n- Prefer the label that matches the customer's literal ask over status-like labels.\n- Cancelled top-up (hard rule): 'top-up cancelled', 'top-up didn't go through', 'top-up was cancelled' -> top_up_failed. Use top_up_reverted only when the message explicitly says the money was returned or reversed after being credited.\n- Direct debit (hard rule): if the message mentions a direct debit (unauthorized, unrecognised, disputed, or asking for a refund of it), output direct_debit_payment_not_recognised. The 'direct debit' keyword outranks generic refund wording. Use request_refund only when no more specific payment type is named.\n- Getting a card in the app: 'get/add/link my card in the app' -> card_linking. Use activate_my_card only when the message says activate, a new card has arrived, or the card needs enabling.\n- A message about a PIN sent with the card or about getting a card maps to get_physical_card, not card_arrival.\n- Priority for ambiguity: prefer the most specific label whose topic words appear literally in the message (direct debit, top-up, app/linking) over generic labels (request_refund, activate_my_card). When the previous agent offers several candidates, do not just take its first one. Weigh them against the message, then output only one bare label."
+  },
+  "test_accuracy": 0.71
+}
